@@ -76,6 +76,31 @@
   </div>
 </header>
 
+<!-- ===== 年末年始休業のお知らせ（data-end-date の翌日 00:00 JST に自動で非表示） ===== -->
+<aside class="holiday-notice" role="region" aria-label="年末年始休業のお知らせ" data-end-date="2027-01-08">
+  <div class="holiday-notice-inner">
+    <span class="holiday-notice-badge">年末年始のお休み</span>
+    <p class="holiday-notice-text">
+      <strong>2026年12月28日(月)〜2027年1月7日(木)</strong>
+      の期間、シッター業務をお休みさせていただきます。期間中もLINE・メールでのご相談はいつでもお寄せください。お返事は1月8日(金)より改めてさせていただきます。皆さまと大切なご家族が、あたたかな年末年始を過ごせますように。
+    </p>
+  </div>
+</aside>
+<script>
+  // 休業期間が過ぎたら自動で非表示にする（JST基準）
+  (function () {
+    var notice = document.querySelector('.holiday-notice[data-end-date]');
+    if (!notice) return;
+    var endDate = notice.getAttribute('data-end-date'); // "YYYY-MM-DD" — この日からバナーを消す
+    // 訪問者のタイムゾーンに依らずJSTの日付で判定（UTCに+9時間してYYYY-MM-DDを取り出す）
+    var jstMs = Date.now() + 9 * 60 * 60 * 1000;
+    var todayJst = new Date(jstMs).toISOString().slice(0, 10);
+    if (todayJst >= endDate) {
+      notice.remove();
+    }
+  })();
+</script>
+
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-bg"></div>
